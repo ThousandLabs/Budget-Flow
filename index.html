@@ -741,13 +741,13 @@ var TLL_EN={
 "Combien de jours pouvez-vous tenir ?": "How many days can you last?",
 "Sans inscription": "No sign-up",
 "100 % privé, tout reste sur votre téléphone": "100% private, everything stays on your phone",
-"Essayer gratuitement 48 h": "Try free for 48 h",
+"Essayer gratuitement 72 h": "Try free for 72 h",
 "Puis 5 000 F, une seule fois": "Then 5,000 F, one time",
 "J’ai déjà un code": "I already have a code",
 "par Thousand Labs": "by Thousand Labs",
 "Gardez Budget Flow": "Keep Budget Flow",
 "Activer Budget Flow": "Activate Budget Flow",
-"Votre essai de 48 h est terminé. Vos données sont conservées : activez l'appli pour les retrouver.": "Your 48-hour trial is over. Your data is kept: activate the app to get it back.",
+"Votre essai de 72 h est terminé. Vos données sont conservées : activez l'appli pour les retrouver.": "Your 72-hour trial is over. Your data is kept: activate the app to get it back.",
 "Une seule fois, sans abonnement. Le code est lié à ce téléphone.": "One-time, no subscription. The code is tied to this phone.",
 "Code de ce téléphone": "This phone's code",
 "QR code": "QR code",
@@ -797,19 +797,19 @@ var TLL_EN={
 "Essai gratuit : il reste {}": "Free trial: {} left",
 "Essai gratuit en cours : il reste {}": "Free trial running: {} left",
 "← Continuer l'essai gratuit": "← Continue the free trial",
-"Votre essai gratuit de 48 h est terminé. Vos données sont conservées : activez Budget Flow pour les retrouver.": "Your 24-hour free trial has ended. Your data is kept: activate Budget Flow to get it back.",
-"🎁 Essayez gratuitement pendant 48 h": "🎁 Try it free for 48 hours",
-"Essayez gratuitement pendant 48 h": "Try it free for 48 hours",
+"Votre essai gratuit de 72 h est terminé. Vos données sont conservées : activez Budget Flow pour les retrouver.": "Your 24-hour free trial has ended. Your data is kept: activate Budget Flow to get it back.",
+"🎁 Essayez gratuitement pendant 72 h": "🎁 Try it free for 72 hours",
+"Essayez gratuitement pendant 72 h": "Try it free for 72 hours",
 "Accès complet, sans paiement ni engagement. Ensuite, un code d'activation sera demandé ; vos données seront conservées.": "Full access, no payment, no commitment. After that, an activation code is required; your data is kept.",
 "Commencer l'essai gratuit": "Start the free trial",
-"Essai gratuit activé : 48 h pour tout découvrir !": "Free trial started: 48 hours to explore everything!",
+"Essai gratuit activé : 72 h pour tout découvrir !": "Free trial started: 72 hours to explore everything!",
 "🎁 Essai gratuit": "🎁 Free trial",
 "Essai gratuit": "Free trial",
 "Temps restant": "Time left",
 "🔑 Activer maintenant": "🔑 Activate now",
 "Activer maintenant": "Activate now",
 "Puis-je essayer avant d'acheter ?": "Can I try before buying?",
-"Oui : sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser Budget Flow pendant 48 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.": "Yes: on the activation screen, tap “Start the free trial” to use Budget Flow for 48 hours without a code (once per phone). Afterwards the app asks for an activation code; your data is kept.",
+"Oui : sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser Budget Flow pendant 72 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.": "Yes: on the activation screen, tap “Start the free trial” to use Budget Flow for 72 hours without a code (once per phone). Afterwards the app asks for an activation code; your data is kept.",
 "Sauvegarde annulée.": "Backup cancelled.",
 "Sauvegarde envoyée ✓": "Backup sent ✓",
 "Sauvegarde téléchargée. Gardez le fichier en lieu sûr (WhatsApp, Drive…).": "Backup downloaded. Keep the file somewhere safe (WhatsApp, Drive…).",
@@ -1994,13 +1994,13 @@ async function checkSig(sig) {
 }
 function unlockApp() { document.body.classList.remove('locked'); $('#lock').innerHTML = ''; render(); toast('Budget Flow est activé. Bienvenue !'); }
 
-/* ---------- ESSAI GRATUIT 48 H ----------
-   • Bouton « Commencer l'essai gratuit » sur l'écran d'activation : 48 h d'accès
+/* ---------- ESSAI GRATUIT 72 H ----------
+   • Bouton « Commencer l'essai gratuit » sur l'écran d'activation : 72 h d'accès
      complet, une seule fois par appareil (début stocké avec la licence).
    • « Tout effacer » ne remet pas l'essai à zéro.
    • Horloge du téléphone reculée de plus de 10 min → essai considéré terminé.
    • À la fin, l'appli se verrouille et demande un code ; les données sont conservées. */
-const TRIAL_MS = 48 * 3600 * 1000;
+const TRIAL_MS = 72 * 3600 * 1000;
 let trialTimer = null;
 function trialInfo() {
   const lic = getLic(), start = +lic.trial || 0;
@@ -2048,7 +2048,7 @@ function enterTrial(first) {
   trialTouch();
   document.body.classList.remove('locked'); $('#lock').innerHTML = ''; render();
   if (!trialTimer) trialTimer = setInterval(trialTick, 30000);
-  if (first) toast('Essai gratuit activé : 48 h pour tout découvrir !');
+  if (first) toast('Essai gratuit activé : 72 h pour tout découvrir !');
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && trialTimer) trialTick(); });
 /* ---------- QR code : générateur intégré (hors ligne) + lecteur caméra ---------- */
@@ -2230,17 +2230,17 @@ function tlwHTML(c){return '<div class="tlw" style="--tlw:'+c.accent+'"><div cla
 function renderLock(err = '') {
   const lic = getLic(), ti = trialInfo();
   document.body.classList.add('locked');
-  if (!ti.started && !isActivated() && !TLW_FULL) { $('#lock').innerHTML = tlwHTML({accent:'#0f766e',icon:'icon-192.png?v=tl3',name:'Budget Flow',by:'par Thousand Labs',l1:'Maîtrisez votre argent,',l2:'jour après jour.',sub:'Budget, dépenses, épargne et petits projets. 100 % privé, même sans Internet.',prev:'<div class="tlw-ph"><span>Octobre</span><span>Exemple</span></div><div class="tlw-big">Solde : 84 500 F</div><div class="tlw-row"><span><b>Loyer</b><div class="tlw-bar"><i style="width:100%"></i></div></span><b>35 000 F</b></div><div class="tlw-row"><span><b>Woyofal</b><div class="tlw-bar"><i style="width:80%"></i></div></span><b>8 000 F</b></div><div class="tlw-row"><span><b>Nourriture</b><div class="tlw-bar"><i style="width:72%"></i></div></span><b>21 500 F</b></div>',feats:[['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','Journal des dépenses','Chaque franc noté, avec des enveloppes par poste'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Mode survie','Combien de jours pouvez-vous tenir ?'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>','Sans inscription','100 % privé, tout reste sur votre téléphone']],cta:'Essayer gratuitement 48 h',start:'trial-start',price:'Puis 5 000 F, une seule fois',have:'J’ai déjà un code',full:'lock-full',sw:TLL.switcher()}); return; }
+  if (!ti.started && !isActivated() && !TLW_FULL) { $('#lock').innerHTML = tlwHTML({accent:'#0f766e',icon:'icon-192.png?v=tl3',name:'Budget Flow',by:'par Thousand Labs',l1:'Maîtrisez votre argent,',l2:'jour après jour.',sub:'Budget, dépenses, épargne et petits projets. 100 % privé, même sans Internet.',prev:'<div class="tlw-ph"><span>Octobre</span><span>Exemple</span></div><div class="tlw-big">Solde : 84 500 F</div><div class="tlw-row"><span><b>Loyer</b><div class="tlw-bar"><i style="width:100%"></i></div></span><b>35 000 F</b></div><div class="tlw-row"><span><b>Woyofal</b><div class="tlw-bar"><i style="width:80%"></i></div></span><b>8 000 F</b></div><div class="tlw-row"><span><b>Nourriture</b><div class="tlw-bar"><i style="width:72%"></i></div></span><b>21 500 F</b></div>',feats:[['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','Journal des dépenses','Chaque franc noté, avec des enveloppes par poste'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>','Mode survie','Combien de jours pouvez-vous tenir ?'],['<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>','Sans inscription','100 % privé, tout reste sur votre téléphone']],cta:'Essayer gratuitement 72 h',start:'trial-start',price:'Puis 5 000 F, une seule fois',have:'J’ai déjà un code',full:'lock-full',sw:TLL.switcher()}); return; }
   const trialHtml = ti.active
     ? `<div class="alert alert-amber"><span class="a-ic">🎁</span><span>Essai gratuit en cours : il reste ${fmtLeft(ti.left)}</span></div><button type="button" class="btn btn-block" data-action="trial-back">← Continuer l'essai gratuit</button>`
     : ti.started
       ? ''
-      : `<div class="trial-box"><b>🎁 Essayez gratuitement pendant 48 h</b><span class="hint">Accès complet, sans paiement ni engagement. Ensuite, un code d'activation sera demandé ; vos données seront conservées.</span><button type="button" class="btn btn-primary btn-block" data-action="trial-start">Commencer l'essai gratuit</button></div>`;
+      : `<div class="trial-box"><b>🎁 Essayez gratuitement pendant 72 h</b><span class="hint">Accès complet, sans paiement ni engagement. Ensuite, un code d'activation sera demandé ; vos données seront conservées.</span><button type="button" class="btn btn-primary btn-block" data-action="trial-start">Commencer l'essai gratuit</button></div>`;
   const xfHtml = lic.xfer ? `<div class="trial-box"><b>🔁 Licence transférée le ${TLX.date(lic.xfer)}</b><span class="hint">Ce téléphone n'est plus activé. Envoyez ce message à ${TEAM} pour recevoir le code de votre nouveau téléphone, en ajoutant à la fin le code du nouveau téléphone (affiché sur son écran d'activation).</span><span class="label">Code de transfert</span><div class="dev-id">${lic.xfer.code}</div><button type="button" class="btn btn-primary btn-block" data-action="xfer-send">💬 Envoyer le message de transfert</button><button type="button" class="btn btn-block" data-action="xfer-copy">📋 Copier le message</button></div>` : '';
   const msg = `Bonjour, je souhaite obtenir Budget Flow (${PRICE}). Mon code appareil : ${lic.dev}`;
   $('#lock').innerHTML = `<div class="lock-wrap"><div class="lock-card ${err ? 'shake' : ''}">
     <div><div class="brand" style="padding:0 0 4px"><div class="brand-logo">${BRANDMARK}</div>Budget Flow</div><p class="hint">par ${TEAM}</p></div>
-    <div>${lic.xfer ? `<h1 class="lock-title">Activer Budget Flow sur ce téléphone</h1><p class="sub mt-s">Votre licence a été transférée. Pour réutiliser Budget Flow ici, il faut un nouveau code pour ce téléphone.</p>` : ti.started && !ti.active ? `<h1 class="lock-title">Gardez Budget Flow</h1><p class="sub mt-s">Votre essai de 48 h est terminé. Vos données sont conservées : activez l'appli pour les retrouver.</p>` : `<h1 class="lock-title">Activer Budget Flow</h1><p class="sub mt-s">Une seule fois, sans abonnement. Le code est lié à ce téléphone.</p>`}${TLL.switcher()}</div>
+    <div>${lic.xfer ? `<h1 class="lock-title">Activer Budget Flow sur ce téléphone</h1><p class="sub mt-s">Votre licence a été transférée. Pour réutiliser Budget Flow ici, il faut un nouveau code pour ce téléphone.</p>` : ti.started && !ti.active ? `<h1 class="lock-title">Gardez Budget Flow</h1><p class="sub mt-s">Votre essai de 72 h est terminé. Vos données sont conservées : activez l'appli pour les retrouver.</p>` : `<h1 class="lock-title">Activer Budget Flow</h1><p class="sub mt-s">Une seule fois, sans abonnement. Le code est lié à ce téléphone.</p>`}${TLL.switcher()}</div>
     ${xfHtml}${trialHtml}
     ${(TLBUY.init({app:"Budget Flow",vous:true,unitWord:"appareil",unit:5000,dev:function(){return lic.dev},lang:function(){return TLL.lang()}}),TLBUY.html())}
     <form data-form="activate" class="stack" autocomplete="off">
@@ -3088,7 +3088,7 @@ const GUIDE = [
     <li><b>Faut-il Internet ?</b> Seulement la toute première fois, pour installer l'appli. Ensuite, tout fonctionne hors ligne.</li>
     <li><b>Mes données sont-elles visibles par quelqu'un ?</b> Non, elles ne quittent jamais votre appareil.</li>
     <li><b>Que reçoit Thousand Labs ?</b> Seulement le modèle du téléphone, l'état de la licence (essai, activée…), votre identifiant BF-… et les jours d'ouverture, pour le suivi des licences. Jamais vos montants ni vos opérations.</li>
-    <li><b>Puis-je essayer avant d'acheter ?</b> Oui : sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser Budget Flow pendant 48 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.</li>
+    <li><b>Puis-je essayer avant d'acheter ?</b> Oui : sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser Budget Flow pendant 72 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.</li>
     <li><b>J'ai vidé les données du navigateur.</b> Les données sont effacées : restaurez votre dernière sauvegarde. Il faudra peut-être un nouveau code d'activation.</li>
     <li><b>Je me suis trompé dans une dépense.</b> Touchez ✎ à côté de la dépense pour la modifier ou la supprimer.</li></ul>`]
 ];
