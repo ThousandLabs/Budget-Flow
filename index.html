@@ -740,6 +740,11 @@ var TLL=(function(){
 
 /* Dictionnaire français → anglais */
 var TLL_EN={
+"Argent qui entre": "Income",
+"Argent qui sort": "Spending",
+"Anticiper": "Plan ahead",
+"Épargne": "Savings",
+"Analyse": "Analysis",
 "Copies automatiques": "Automatic copies",
 "Restaurer une copie automatique": "Restore an automatic copy",
 "Copie du jour": "Daily copy",
@@ -2623,7 +2628,7 @@ views.entrees = () => {
   const projects = [...new Set(D.services.map(s => s.project))];
   const r = D.settings.rates.EUR;
   return `
-  ${head('Module 1', 'Entrées & projets', capFirst(monthLabel(mk)), `<button class="btn" data-action="add-income">${icon('plus', 17)} Revenu</button><button class="btn btn-primary" data-action="add-service">${icon('plus', 17)} Service</button>`)}
+  ${head('Argent qui entre', 'Entrées & projets', capFirst(monthLabel(mk)), `<button class="btn" data-action="add-income">${icon('plus', 17)} Revenu</button><button class="btn btn-primary" data-action="add-service">${icon('plus', 17)} Service</button>`)}
   <div class="grid g3">
     ${stat('Revenus fixes (nets)', fmt(ms.inc), `${rec.length} encaissement(s)`, 'pos')}
     ${stat('Chiffre d’affaires projets', fmt(ms.sales), `${sum(ms.salesList, s => s.qty)} réalisation(s)`, 'pos')}
@@ -2711,7 +2716,7 @@ views.sorties = () => {
   const bF = sum(fixed, c => c.budget), bV = sum(vars, c => c.budget), expected = sum(D.sources, incomeNet);
   const reste = expected - bF - bV;
   return `
-  ${head('Module 2', 'Sorties', 'Charges incompressibles et enveloppes variables, en budget mensuel.', `<button class="btn btn-primary" data-action="add-cat" data-id="variable">${icon('plus', 17)} Catégorie</button>`)}
+  ${head('Argent qui sort', 'Sorties', 'Charges incompressibles et enveloppes variables, en budget mensuel.', `<button class="btn btn-primary" data-action="add-cat" data-id="variable">${icon('plus', 17)} Catégorie</button>`)}
   <div class="grid g4">
     ${stat('Charges fixes', fmt(bF), `payées : ${fmt(ms.fixed)}`)}
     ${stat('Budget variable', fmt(bV), `dépensé : ${fmt(ms.variable)}`)}
@@ -2744,7 +2749,7 @@ function catRow(c, ms) {
 
 /* ---------- MODULE 3 : JOURNAL DES DÉPENSES ---------- */
 views.journal = () => `
-  ${head('Module 3', 'Journal des dépenses', 'Chaque dépense est déduite instantanément du solde et de son enveloppe.')}
+  ${head('Au quotidien', 'Journal des dépenses', 'Chaque dépense est déduite instantanément du solde et de son enveloppe.')}
   <div class="grid g-journal">
     <div class="card"><h2 style="margin-bottom:12px">Saisie rapide</h2>${expenseForm({})}</div>
     <div class="card">
@@ -2812,7 +2817,7 @@ views.proj = () => {
       <div class="mt-s">${progress(p, levelCls(p))}</div><div class="hint mt-s">${p > 100 ? `<span class="neg">⚠️ Dépassé de ${fmt(sp - cap)}</span>` : `Reste ${fmt(cap - sp)} ${hint}`}</div></div>`;
   };
   return `
-  ${head('Module 4', 'Projections', 'Vos habitudes converties en jour, semaine, mois et année, avec des plafonds d’alerte.')}
+  ${head('Anticiper', 'Projections', 'Vos habitudes converties en jour, semaine, mois et année, avec des plafonds d’alerte.')}
   <div class="grid g2">
     <div class="card">
       <h2>Votre rythme réel</h2><p class="sub mt-s">Moyenne sur ${span} dernier(s) jour(s) de dépenses.</p>
@@ -2871,7 +2876,7 @@ function habitOut(a, per) {
 views.sim = () => {
   const s = simBase(), net = scnNet(), withS = s.end + net, last = curMonth() + '-' + pad(daysInMonth(curMonth()));
   return `
-  ${head('Module 7', 'Simulateur de fin de mois', `Projection au ${dateLong(last)} selon votre rythme actuel.`)}
+  ${head('Anticiper', 'Simulateur de fin de mois', `Projection au ${dateLong(last)} selon votre rythme actuel.`)}
   <div class="grid g2">
     <div class="card">
       <h2>Projection de base</h2>
@@ -2939,7 +2944,7 @@ views.secours = () => {
   const p = target ? bal / target * 100 : 0, daily = burnRate().daily, cover = daily > 0 ? Math.floor(bal / daily) : 0;
   const hist = [...D.emergency].sort(byDateDesc);
   return `
-  ${head('Module 6', 'Caisse de secours', 'Épargne d’urgence, isolée de votre solde courant.')}
+  ${head('Épargne', 'Caisse de secours', 'Épargne d’urgence, isolée de votre solde courant.')}
   <div class="grid g2">
     <div class="card vault">
       <div class="flex between"><span class="k">🛡️ Caisse de secours</span><span class="badge vault-badge">🔒 Isolée</span></div>
@@ -2972,7 +2977,7 @@ views.secours = () => {
 
 /* ---------- MODULE 9 : OBJECTIFS D'ÉPARGNE ---------- */
 views.objectifs = () => `
-  ${head('Module 9', 'Objectifs & projets personnels', 'Équipement, formation, projet : suivez chaque cible jusqu’au bout.', `<button class="btn btn-primary" data-action="add-goal">${icon('plus', 17)} Objectif</button>`)}
+  ${head('Épargne', 'Objectifs & projets personnels', 'Équipement, formation, projet : suivez chaque cible jusqu’au bout.', `<button class="btn btn-primary" data-action="add-goal">${icon('plus', 17)} Objectif</button>`)}
   ${D.goals.length ? `<div class="grid g3">${D.goals.map(goalCard).join('')}</div>`
     : `<div class="card">${empty('Aucun objectif pour l’instant. Exemple : ordinateur portable, 250 000 F avant juin.')}<div style="text-align:center"><button class="btn btn-primary" data-action="add-goal">Créer un objectif</button></div></div>`}`;
 
@@ -3009,7 +3014,7 @@ views.bilan = () => {
   const byProj = {};
   ms.salesList.forEach(s => { const sv = D.services.find(x => x.id === s.serviceId); const k = sv ? sv.project : 'Autre'; byProj[k] = (byProj[k] || 0) + s.qty * s.price; });
   return `
-  ${head('Module 8', 'Bilan & rétrospective', '', `${monthNav(mk, 'bm-prev', 'bm-next')}<button class="btn btn-sm" data-action="print">Imprimer / PDF</button>`)}
+  ${head('Analyse', 'Bilan & rétrospective', '', `${monthNav(mk, 'bm-prev', 'bm-next')}<button class="btn btn-sm" data-action="print">Imprimer / PDF</button>`)}
   <div class="grid g4">
     ${stat('Entrées', fmt(ms.inTotal), `revenus ${fmt(ms.inc)} · projets ${fmt(ms.sales)}`, 'pos')}
     ${stat('Sorties', fmt(ms.exp), dExp === null ? `${ms.count} opération(s)` : `${dExp > 0 ? '+' : ''}${Math.round(dExp)} % vs mois précédent`, 'neg')}
@@ -3076,6 +3081,7 @@ function advice(ms, prev, rate, mk) {
 
 /* ---------- GUIDE D'UTILISATION ---------- */
 const GUIDE = [
+  ['Où trouver les rubriques ?', `<p>La barre du bas contient l'essentiel : <b>Accueil</b>, <b>Journal</b>, le bouton <b>+</b> pour noter une dépense en deux touches, et <b>Entrées</b>. Toutes les autres rubriques (sorties, objectifs, projections, simulateur, caisse de secours, bilan du mois, guide, réglages) sont dans <b>Plus</b>, chacune avec une courte description. En mode simple, les outils avancés n'y apparaissent pas.</p>`],
   ['Masquer les montants', `<p>Touchez l'<b>œil</b> en haut du tableau de bord : tous les montants de l'application sont remplacés par des points. C'est pratique quand quelqu'un regarde votre écran. Touchez-le de nouveau pour les afficher. Votre choix est gardé.</p>`],
   ['📲 Installer l\'application', `<p>Budget Flow s'installe sur l'écran d'accueil comme une application classique, avec son icône, et fonctionne ensuite <b>sans Internet</b>.</p>${INSTALL_HELP}`],
   ['🧭 Mode simple ou mode complet', `<p>Au premier lancement, Budget Flow vous demande comment vous voulez l'utiliser :</p>
@@ -3126,7 +3132,7 @@ const GUIDE = [
     <li><b>J'ai vidé les données du navigateur.</b> Les données sont effacées : restaurez votre dernière sauvegarde. Il faudra peut-être un nouveau code d'activation.</li>
     <li><b>Je me suis trompé dans une dépense.</b> Touchez ✎ à côté de la dépense pour la modifier ou la supprimer.</li></ul>`]
 ];
-const guideHtml = (openFirst = true) => GUIDE.map(([t, b], i) => `<details class="guide-item" ${openFirst && i === 2 ? 'open' : ''}><summary>${t}</summary><div class="guide-body">${b}</div></details>`).join('');
+const guideHtml = (openFirst = true) => GUIDE.map(([t, b], i) => `<details class="guide-item" ${openFirst && i === 3 ? 'open' : ''}><summary>${t}</summary><div class="guide-body">${b}</div></details>`).join('');
 views.guide = () => `
   ${head('Aide', 'Guide d’utilisation', 'Tout ce qu’il faut savoir pour bien utiliser Budget Flow.')}
   <div style="max-width:760px">${guideHtml()}
@@ -3137,7 +3143,7 @@ views.guide = () => `
 views.reglages = () => {
   const s = D.settings, size = new Blob([localStorage.getItem(dataKey()) || '']).size;
   return `
-  ${head('Configuration', 'Réglages')}
+  ${head('Paramètres', 'Réglages')}
   <div class="grid g2">
     <div class="card">
       <h2>Général</h2>

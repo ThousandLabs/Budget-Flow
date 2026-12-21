@@ -25,7 +25,7 @@ Site : https://thousandlabs.github.io/Budget-Flow/ — Dépôt : https://github.
 | Réglages, sauvegarde | `views.reglages` |
 | Tous les clics | `const actions` |
 | Mode hors ligne, version du cache | `sw.js` › `CACHE` |
-| Brochure | `Budget-Flow-presentation.pdf` |
+| Brochure | `outils/brochure/brochure.html` (captures à côté), imprimée en PDF A4 vers `Budget-Flow-presentation.pdf` |
 
 ## À chaque changement visible
 
