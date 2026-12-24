@@ -1,7 +1,7 @@
 /* Budget Flow — service worker : appli disponible hors ligne, mises à jour automatiques */
-const CACHE = 'budget-flow-v3.21';
+const CACHE = 'budget-flow-v3.22';
 const PREFIX = 'budget-flow-v'; /* les applis Thousand Labs partagent le même domaine : on ne touche qu'à NOS caches */
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png?v=tl3', './icon-512.png?v=tl3', './apple-touch-icon.png?v=tl3'];
+const ASSETS = ['./', './index.html', './secours.js', './secours.html', './manifest.webmanifest', './icon-192.png?v=tl3', './icon-512.png?v=tl3', './apple-touch-icon.png?v=tl3'];
 const EXTRA = ['./jsQR.js'];
 const OFFLINE = () => new Response(
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;padding:24px;text-align:center"><h2>Hors ligne</h2><p>Ouvrez l\'appli une fois avec une connexion pour l\'activer hors ligne, puis réessayez.</p></body>',

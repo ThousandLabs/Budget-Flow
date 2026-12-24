@@ -357,7 +357,7 @@ body.choosing .sidebar,body.choosing .bottomnav{display:none}
 </style>
 
 <style>/* Icônes au trait (remplacent les emojis à l'affichage) */.eic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:.4em;flex:none}.eic.solo{margin:0;width:1.2em;height:1.2em;vertical-align:middle}.eic-ok{color:#16a34a}.eic-ko{color:#dc2626}.eic-wa{color:#c98500}.eic-fire{color:#e8590c}.eic-wave{color:#1ba6e8}.eic-om{color:#ff7900}</style>
-<script>
+<script src="secours.js"></script><script>
 /* =====================================================================
    Icônes : les emojis de l'interface sont remplacés à l'affichage par des
    icônes vectorielles au trait (même module que ScoreUp). Les emojis non
@@ -854,6 +854,14 @@ var TLL_EN={
 "Si vous changez de téléphone ou videz le navigateur, vos données seront perdues.": "If you change phone or clear your browser, your data will be lost.",
 "Sauvegarder maintenant": "Back up now",
 "Comment voulez-vous utiliser Budget Flow ?": "How do you want to use Budget Flow?",
+"Site de secours": "Backup site",
+"Si le site principal a un problème, continuez sur une copie de l’appli hébergée ailleurs.": "If the main site has a problem, continue on a copy of the app hosted elsewhere.",
+"Vous utilisez le site de secours. Vous pouvez revenir au site principal quand vous voulez.": "You are using the backup site. You can go back to the main site whenever you like.",
+"Vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données.": "Your data and licence come with you, with no new code. After that, each site keeps its own data.",
+"Continuer sur le site de secours": "Continue on the backup site",
+"Revenir au site principal": "Go back to the main site",
+"Copier l’adresse": "Copy the address",
+"Si le site principal a un problème, l’appli déjà installée continue de s’ouvrir. Pour changer d’adresse, ouvrez Plus › Réglages, puis « Site de secours » : vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données. Gardez l’adresse de secours de côté, elle sert aussi si l’appli ne s’ouvre plus : thousandlabs.pages.dev/Budget-Flow": "If the main site has a problem, the installed app still opens. To switch address, open More › Settings, then “Backup site”: your data and licence come with you, with no new code. After that, each site keeps its own data. Keep the backup address somewhere safe, it also helps if the app no longer opens: thousandlabs.pages.dev/Budget-Flow",
 "Choisissez la version qui vous convient. Vous pourrez changer à tout moment dans les": "Choose the version that suits you. You can switch at any time in",
 ", sans perdre aucune donnée.": ", without losing any data.",
 "Mode simple": "Simple mode",
@@ -3135,7 +3143,8 @@ const GUIDE = [
     <li><b>Que reçoit Thousand Labs ?</b> Seulement le modèle du téléphone, l'état de la licence (essai, activée…), votre identifiant BF-… et les jours d'ouverture, pour le suivi des licences. Jamais vos montants ni vos opérations.</li>
     <li><b>Puis-je essayer avant d'acheter ?</b> Oui : sur l'écran d'activation, touchez « Commencer l'essai gratuit » pour utiliser Budget Flow pendant 72 h sans code (une seule fois par téléphone). À la fin, l'appli demande un code d'activation ; vos données sont conservées.</li>
     <li><b>J'ai vidé les données du navigateur.</b> Les données sont effacées : restaurez votre dernière sauvegarde. Il faudra peut-être un nouveau code d'activation.</li>
-    <li><b>Je me suis trompé dans une dépense.</b> Touchez ✎ à côté de la dépense pour la modifier ou la supprimer.</li></ul>`]
+    <li><b>Je me suis trompé dans une dépense.</b> Touchez ✎ à côté de la dépense pour la modifier ou la supprimer.</li></ul>`],
+  ['Site de secours', `<p>Si le site principal a un problème, l’appli déjà installée continue de s’ouvrir. Pour changer d’adresse, ouvrez Plus › Réglages, puis « Site de secours » : vos données et votre licence vous suivent, sans nouveau code. Ensuite, chaque site garde ses propres données. Gardez l’adresse de secours de côté, elle sert aussi si l’appli ne s’ouvre plus : thousandlabs.pages.dev/Budget-Flow</p>`]
 ];
 const guideHtml = (openFirst = true) => GUIDE.map(([t, b], i) => `<details class="guide-item" ${openFirst && i === 3 ? 'open' : ''}><summary>${t}</summary><div class="guide-body">${b}</div></details>`).join('');
 views.guide = () => `
@@ -3182,6 +3191,7 @@ views.reglages = () => {
       </div>
       <p class="hint mt">Dernière sauvegarde : ${s.lastBackup ? dateLong(s.lastBackup) : 'jamais'}</p>
     </div>
+    <div class="card"><h2>Site de secours</h2>${window.TLSEC ? TLSEC.html({p: 'sub mt-s', b: 'btn btn-sm mt'}) : ''}</div>
     <div class="card">
       <h2>Copies automatiques</h2>
       <p class="sub mt-s">À chaque modification, une copie est gardée sur ce téléphone, sans Internet (une par jour, ${SNAP_DAYS} derniers jours, tous portefeuilles compris). Si les données principales disparaissent, l'appli les récupère seule.</p>

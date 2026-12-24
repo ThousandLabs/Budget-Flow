@@ -26,6 +26,7 @@ Site : https://thousandlabs.github.io/Budget-Flow/ — Dépôt : https://github.
 | Tous les clics | `const actions` |
 | Mode hors ligne, version du cache | `sw.js` › `CACHE` |
 | Brochure | `outils/brochure/brochure.html` (captures à côté), imprimée en PDF A4 vers `Budget-Flow-presentation.pdf` |
+| Site de secours : adresses, clés reprises, transfert | `secours.js` › `CLES`, `LIC`, `TLSEC` ; page d'arrivée `secours.html` |
 
 ## À chaque changement visible
 
@@ -44,3 +45,5 @@ Site : https://thousandlabs.github.io/Budget-Flow/ — Dépôt : https://github.
 ## Mise en ligne
 
 GitHub Pages, branche principale, sans compilation. Auteur des enregistrements : Thousand Labs.
+
+Copie de secours : https://thousandlabs.pages.dev/Budget-Flow/ (Cloudflare), refaite toute seule quelques minutes après chaque envoi sur `main` par le programme « miroir » du compte Cloudflare.
