@@ -1900,6 +1900,11 @@ function load() {
     const raw = localStorage.getItem(dataKey());
     if (raw) {
       const d = Object.assign(defaultData(), cleanData(JSON.parse(raw)));
+      /* Sauvegarde abîmée ou bricolée : une liste illisible redevient vide au lieu de bloquer l'appli */
+      const vide = defaultData();
+      Object.keys(vide).forEach(k => { if (!Array.isArray(vide[k])) return; d[k] = Array.isArray(d[k]) ? d[k].filter(x => x && typeof x === 'object') : vide[k]; });
+      ['goals', 'emergency', 'incomes', 'expenses', 'sales'].forEach(k => { if (Array.isArray(d[k])) d[k].forEach(x => { if ('date' in x && typeof x.date !== 'string') x.date = today(); }); });
+      if (Array.isArray(d.goals)) d.goals.forEach(g => { g.history = Array.isArray(g.history) ? g.history.filter(h => h && typeof h.date === 'string') : []; });
       const base = defaultData().settings;
       d.settings = Object.assign(base, d.settings);
       d.settings.caps = Object.assign({day: 0, week: 0, month: 0}, d.settings.caps);
